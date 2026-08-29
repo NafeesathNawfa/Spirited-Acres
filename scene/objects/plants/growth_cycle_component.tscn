@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d2jupuevbc8a1"]
+
+[ext_resource type="Script" uid="uid://btv05mqw6gixa" path="res://scene/objects/plants/growth_cycle_component.gd" id="1_jsbvv"]
+
+[node name="GrowthCycleComponent" type="Node" unique_id=428812891]
+script = ExtResource("1_jsbvv")

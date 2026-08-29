@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c627gutv0adv7"]
+
+[ext_resource type="AudioStream" uid="uid://hij2144irbm8" path="res://assets/audio/sfx/chicken-cluck-2.ogg" id="1_1k3h0"]
+
+[node name="CickenCluck2SFX" type="AudioStreamPlayer2D" unique_id=4566241]
+stream = ExtResource("1_1k3h0")
+bus = &"SFX"

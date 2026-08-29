@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://djhcalo3xfqjt"]
+
+[ext_resource type="Script" uid="uid://cmbyew5k6f3na" path="res://scene/Components/audio_play_time_component.gd" id="1_7bhqf"]
+
+[node name="AudioPlayTimeComponent" type="Timer" unique_id=277876100]
+script = ExtResource("1_7bhqf")
+
+[connection signal="timeout" from="." to="." method="_on_timeout"]

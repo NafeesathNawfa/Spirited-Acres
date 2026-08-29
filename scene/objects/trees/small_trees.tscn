@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cs725gj4qn0ym"]
+
+[ext_resource type="Texture2D" uid="uid://bujyjx3kpmbri" path="res://assets/game/objects/basic_grass_things.png" id="1_58e5p"]
+[ext_resource type="Shader" uid="uid://crnyrmkh8l4hm" path="res://scene/objects/shake.gdshader" id="1_fh6cb"]
+[ext_resource type="PackedScene" uid="uid://m0ma8ig4tsm5" path="res://scene/Components/hurt_component.tscn" id="2_o7f83"]
+[ext_resource type="Script" uid="uid://dsiaqj84xtybq" path="res://scene/objects/trees/small_trees.gd" id="2_r35mc"]
+[ext_resource type="PackedScene" uid="uid://8qyg8wkkr43m" path="res://scene/Components/damage_component.tscn" id="3_r35mc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j3ykm"]
+resource_local_to_scene = true
+shader = ExtResource("1_fh6cb")
+shader_parameter/shake_intensity = 0.0
+shader_parameter/shake_speed = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58e5p"]
+atlas = ExtResource("1_58e5p")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_58e5p"]
+radius = 4.363636
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fh6cb"]
+size = Vector2(8.727273, 20)
+
+[node name="small trees" type="Sprite2D" unique_id=85659386]
+material = SubResource("ShaderMaterial_j3ykm")
+position = Vector2(0, 4)
+scale = Vector2(1.3, 1.3)
+texture = SubResource("AtlasTexture_58e5p")
+offset = Vector2(0, -11)
+script = ExtResource("2_r35mc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=712329186]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=856419611]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_58e5p")
+
+[node name="HurtComponent" parent="." unique_id=583354538 instance=ExtResource("2_o7f83")]
+tool = 3
+
+[node name="HurtComponentCollisionShape" type="CollisionShape2D" parent="HurtComponent" unique_id=542870702]
+position = Vector2(0, -10)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_fh6cb")
+debug_color = Color(0.9424709, 0.16225994, 0.4542141, 0.41960785)
+
+[node name="DamageComponent" parent="." unique_id=2087918238 instance=ExtResource("3_r35mc")]
+max_damage = 3

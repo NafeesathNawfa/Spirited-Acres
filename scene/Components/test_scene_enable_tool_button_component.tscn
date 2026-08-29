@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dmrbmk151620n"]
+
+[ext_resource type="Script" uid="uid://ba7unadssyy2v" path="res://scene/Components/test_scene_enable_tool_button_component.gd" id="1_wdylk"]
+
+[node name="TestSceneEnableToolButtonComponent" type="Node" unique_id=710287495]
+script = ExtResource("1_wdylk")

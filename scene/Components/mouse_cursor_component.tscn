@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ch7gc1wll4lwl"]
+
+[ext_resource type="Script" uid="uid://bfdoi0u52jq14" path="res://scene/Components/mouse_cursor_component.gd" id="1_kq7mr"]
+
+[node name="MouseCursorComponent" type="Node" unique_id=1031758010]
+script = ExtResource("1_kq7mr")

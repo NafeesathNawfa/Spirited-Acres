@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://x5ugbehnahx3"]
+
+[ext_resource type="Texture2D" uid="uid://bujyjx3kpmbri" path="res://assets/game/objects/basic_grass_things.png" id="1_mciqp"]
+[ext_resource type="PackedScene" uid="uid://30mdhg852n3k" path="res://scene/Components/collectable_components.tscn" id="2_gdf5q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mciqp"]
+atlas = ExtResource("1_mciqp")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pirkp"]
+radius = 8.0
+
+[node name="Log" type="Sprite2D" unique_id=1394034211]
+y_sort_enabled = true
+texture = SubResource("AtlasTexture_mciqp")
+
+[node name="CollectableComponents" parent="." unique_id=545943715 instance=ExtResource("2_gdf5q")]
+collectable_name = "log"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponents" unique_id=2061464814]
+shape = SubResource("CircleShape2D_pirkp")
+debug_color = Color(0.096636124, 0.62732536, 0.47602284, 0.41960785)

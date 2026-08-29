@@ -1,0 +1,6 @@
+[gd_resource type="Resource" format=3 uid="uid://bckvlek2s028y"]
+
+[ext_resource type="Script" uid="uid://6u3w3duy4h27" path="res://resources/node_data_resources.gd" id="1_vqqva"]
+
+[resource]
+script = ExtResource("1_vqqva")

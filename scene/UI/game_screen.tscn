@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dxqjlxyi1yub2"]
+
+[ext_resource type="Theme" uid="uid://blraug8lgrfuu" path="res://scene/UI/game_ui_theme.tres" id="1_t34oc"]
+[ext_resource type="PackedScene" uid="uid://dtpa0impdu73n" path="res://scene/UI/tools_panel.tscn" id="2_nn3ms"]
+[ext_resource type="PackedScene" uid="uid://jfb3fyv1mmbm" path="res://scene/UI/emotes_panel.tscn" id="2_t6gej"]
+[ext_resource type="PackedScene" uid="uid://bunu2y0mjeewl" path="res://scene/UI/inventory_panel.tscn" id="3_nn3ms"]
+[ext_resource type="PackedScene" uid="uid://cissry5gotcb2" path="res://scene/UI/day_night.tscn" id="4_t3jel"]
+
+[node name="game_screen" type="CanvasLayer" unique_id=1194905363]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=909295781]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_t34oc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1215589549]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="EmotesPanel" parent="MarginContainer/VBoxContainer" unique_id=1639397910 instance=ExtResource("2_t6gej")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="InventoryPanel" parent="MarginContainer/VBoxContainer" unique_id=465749261 instance=ExtResource("3_nn3ms")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ToolsPanel" parent="MarginContainer" unique_id=1399478366 instance=ExtResource("2_nn3ms")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="DayNight" parent="MarginContainer" unique_id=1561144153 instance=ExtResource("4_t3jel")]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0

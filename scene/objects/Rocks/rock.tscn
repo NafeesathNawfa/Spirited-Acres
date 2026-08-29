@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://5mmhb4wn1ra5"]
+
+[ext_resource type="Shader" uid="uid://crnyrmkh8l4hm" path="res://scene/objects/shake.gdshader" id="1_eoopb"]
+[ext_resource type="Texture2D" uid="uid://bujyjx3kpmbri" path="res://assets/game/objects/basic_grass_things.png" id="1_nbaet"]
+[ext_resource type="PackedScene" uid="uid://m0ma8ig4tsm5" path="res://scene/Components/hurt_component.tscn" id="2_5xy6o"]
+[ext_resource type="Script" uid="uid://msleuhyluvne" path="res://scene/objects/Rocks/rock.gd" id="2_eoopb"]
+[ext_resource type="PackedScene" uid="uid://8qyg8wkkr43m" path="res://scene/Components/damage_component.tscn" id="3_eoopb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7tp35"]
+resource_local_to_scene = true
+shader = ExtResource("1_eoopb")
+shader_parameter/shake_intensity = 0.0
+shader_parameter/shake_speed = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tp35"]
+atlas = ExtResource("1_nbaet")
+region = Rect2(128, 16, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p4fno"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_va5tb"]
+radius = 6.0
+
+[node name="rock" type="Sprite2D" unique_id=598375460]
+material = SubResource("ShaderMaterial_7tp35")
+texture = SubResource("AtlasTexture_7tp35")
+script = ExtResource("2_eoopb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=906497068]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=938529851]
+shape = SubResource("CircleShape2D_p4fno")
+
+[node name="HurtComponent" parent="." unique_id=583354538 instance=ExtResource("2_5xy6o")]
+tool = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent" unique_id=1180491426]
+shape = SubResource("CircleShape2D_va5tb")
+debug_color = Color(0.7759149, 0.30874977, 0.7927444, 0.41960785)
+
+[node name="DamageComponent" parent="." unique_id=2087918238 instance=ExtResource("3_eoopb")]
+max_damage = 5

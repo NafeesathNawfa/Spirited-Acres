@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://lfrs0as8ur67"]
+
+[ext_resource type="AudioStream" uid="uid://bm75k6ahs8npm" path="res://assets/audio/sfx/chicken-cluck-1.ogg" id="1_qulcr"]
+[ext_resource type="AudioStream" uid="uid://hij2144irbm8" path="res://assets/audio/sfx/chicken-cluck-2.ogg" id="2_sraxn"]
+[ext_resource type="AudioStream" uid="uid://cvql563o6occb" path="res://assets/audio/sfx/chicken-cluck-3.ogg" id="3_aoxnu"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1pph7"]
+streams_count = 3
+stream_0/stream = ExtResource("1_qulcr")
+stream_1/stream = ExtResource("2_sraxn")
+stream_2/stream = ExtResource("3_aoxnu")
+
+[node name="ChickenCluckMultiplesfx" type="AudioStreamPlayer2D" unique_id=1307762399]
+stream = SubResource("AudioStreamRandomizer_1pph7")
+bus = &"SFX"

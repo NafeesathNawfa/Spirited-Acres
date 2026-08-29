@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://b5glyxi1yatlm"]
+
+[ext_resource type="Script" uid="uid://c22kxedisqy6q" path="res://scene/Character/Cow/cow.gd" id="1_l727a"]
+[ext_resource type="Texture2D" uid="uid://xfquw460sofq" path="res://assets/game/characters/cow_sprites.png" id="2_fcark"]
+[ext_resource type="Script" uid="uid://dp5hglsbchl5t" path="res://scripts/state_machine/node_state_machine.gd" id="3_tory5"]
+[ext_resource type="Script" uid="uid://bjb8xl2psio1i" path="res://scene/Character/npc_states/idle_state.gd" id="4_tory5"]
+[ext_resource type="Script" uid="uid://c4wuig1c56jd2" path="res://scene/Character/npc_states/walk_state.gd" id="5_ifwla"]
+[ext_resource type="PackedScene" uid="uid://cjjqidy1ucoy2" path="res://audio/sfx/cow_moo_sfx.tscn" id="6_hc2yw"]
+[ext_resource type="PackedScene" uid="uid://djhcalo3xfqjt" path="res://scene/Components/audio_play_time_component.tscn" id="7_y1jwn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ifwla"]
+atlas = ExtResource("2_fcark")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hc2yw"]
+atlas = ExtResource("2_fcark")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tory5"]
+atlas = ExtResource("2_fcark")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1jwn"]
+atlas = ExtResource("2_fcark")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6chvd"]
+atlas = ExtResource("2_fcark")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i37wv"]
+atlas = ExtResource("2_fcark")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4spff"]
+atlas = ExtResource("2_fcark")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y1jwn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ifwla")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hc2yw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tory5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1jwn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6chvd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i37wv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4spff")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6chvd"]
+size = Vector2(16, 8)
+
+[node name="Cow" type="CharacterBody2D" unique_id=118350303]
+y_sort_enabled = true
+collision_layer = 64
+script = ExtResource("1_l727a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1754094312]
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_y1jwn")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2059069549]
+position = Vector2(-2, -7)
+shape = SubResource("RectangleShape2D_6chvd")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1043367571]
+path_desired_distance = 10.0
+navigation_layers = 2
+path_postprocessing = 1
+avoidance_enabled = true
+
+[node name="NodeState" type="Node" parent="." unique_id=1072902993 node_paths=PackedStringArray("initial_node_state")]
+script = ExtResource("3_tory5")
+initial_node_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="NodeState" unique_id=1482813854 node_paths=PackedStringArray("character", "animated_sprite")]
+script = ExtResource("4_tory5")
+character = NodePath("../..")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="Walk" type="Node" parent="NodeState" unique_id=1480780239 node_paths=PackedStringArray("character", "animated_sprite", "navigation_agent")]
+script = ExtResource("5_ifwla")
+character = NodePath("../..")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+navigation_agent = NodePath("../../NavigationAgent2D")
+
+[node name="CowMooSFX" parent="." unique_id=161034934 instance=ExtResource("6_hc2yw")]
+
+[node name="AudioPlayTimeComponent" parent="." unique_id=277876100 node_paths=PackedStringArray("audio_stram_player_2D") instance=ExtResource("7_y1jwn")]
+wait_time = 20.0
+autostart = true
+audio_stram_player_2D = NodePath("../CowMooSFX")

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://belcyb63qa6wf"]
+
+[ext_resource type="Texture2D" uid="uid://bujyjx3kpmbri" path="res://assets/game/objects/basic_grass_things.png" id="1_opyrh"]
+[ext_resource type="PackedScene" uid="uid://m0ma8ig4tsm5" path="res://scene/Components/hurt_component.tscn" id="2_1c580"]
+[ext_resource type="Script" uid="uid://dlbouhe02onie" path="res://scene/objects/trees/large_tree.gd" id="2_qgatn"]
+[ext_resource type="PackedScene" uid="uid://8qyg8wkkr43m" path="res://scene/Components/damage_component.tscn" id="3_qgatn"]
+[ext_resource type="Shader" uid="uid://crnyrmkh8l4hm" path="res://scene/objects/shake.gdshader" id="4_opobp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_opobp"]
+resource_local_to_scene = true
+shader = ExtResource("4_opobp")
+shader_parameter/shake_intensity = 0.0
+shader_parameter/shake_speed = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5nu0"]
+atlas = ExtResource("1_opyrh")
+region = Rect2(16, 0, 32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_opobp"]
+radius = 5.050762
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gpemt"]
+shader = ExtResource("4_opobp")
+shader_parameter/shake_intensity = 0.0
+shader_parameter/shake_speed = 2.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gpemt"]
+size = Vector2(17.14286, 24.285713)
+
+[node name="LargeTree" type="Sprite2D" unique_id=1922583831]
+material = SubResource("ShaderMaterial_opobp")
+scale = Vector2(1.4, 1.4)
+texture = SubResource("AtlasTexture_h5nu0")
+offset = Vector2(0, -13)
+script = ExtResource("2_qgatn")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1992652880]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=462280019]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_opobp")
+
+[node name="HurtComponent" parent="." unique_id=583354538 instance=ExtResource("2_1c580")]
+material = SubResource("ShaderMaterial_gpemt")
+position = Vector2(0, -12)
+tool = 3
+
+[node name="HurtComponentCollisionShape" type="CollisionShape2D" parent="HurtComponent" unique_id=528600576]
+position = Vector2(2.128737e-07, 2.1428566)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_gpemt")
+debug_color = Color(0.9253224, 0.16494322, 0.54657847, 0.41960785)
+
+[node name="DamageComponent" parent="." unique_id=2087918238 instance=ExtResource("3_qgatn")]
+max_damage = 4

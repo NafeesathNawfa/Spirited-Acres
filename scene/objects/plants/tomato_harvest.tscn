@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bbrvdebubf4c7"]
+
+[ext_resource type="Texture2D" uid="uid://tr1xn6pxyy58" path="res://assets/game/objects/basic_plants.png" id="1_pa8fv"]
+[ext_resource type="PackedScene" uid="uid://30mdhg852n3k" path="res://scene/Components/collectable_components.tscn" id="2_11afo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r3akm"]
+radius = 6.0
+
+[node name="Tomato" type="Sprite2D" unique_id=1273280964]
+y_sort_enabled = true
+texture = ExtResource("1_pa8fv")
+hframes = 6
+vframes = 2
+frame = 11
+
+[node name="CollectableComponents" parent="." unique_id=545943715 instance=ExtResource("2_11afo")]
+collision_layer = 160
+collectable_name = "tomato"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponents" unique_id=318118363]
+shape = SubResource("CircleShape2D_r3akm")

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://fydjyjxf6nsu"]
+
+[ext_resource type="PackedScene" uid="uid://swaoj67keloy" path="res://scene/Components/day_night_cycle_component.tscn" id="1_ry1uq"]
+[ext_resource type="PackedScene" uid="uid://ntjh1cixiak6" path="res://scene/level/level_1.tscn" id="2_4wnd8"]
+[ext_resource type="PackedScene" uid="uid://dxqjlxyi1yub2" path="res://scene/UI/game_screen.tscn" id="2_fb1ex"]
+[ext_resource type="Texture2D" uid="uid://mnjjf65agtxq" path="res://assets/ui/mouse_icon.png" id="2_jsie2"]
+[ext_resource type="PackedScene" uid="uid://b5v1c2bs0ciw2" path="res://scene/Character/player/player.tscn" id="3_4wnd8"]
+[ext_resource type="PackedScene" uid="uid://ch7gc1wll4lwl" path="res://scene/Components/mouse_cursor_component.tscn" id="5_x5n27"]
+
+[node name="MainScene" type="Node" unique_id=547121141]
+
+[node name="MouseCursorComponent" parent="." unique_id=1031758010 instance=ExtResource("5_x5n27")]
+cursor_component_texture = ExtResource("2_jsie2")
+
+[node name="DayNightCycleComponent" parent="." unique_id=1256051296 instance=ExtResource("1_ry1uq")]
+
+[node name="GameRoot" type="Node2D" parent="." unique_id=29959667]
+y_sort_enabled = true
+
+[node name="LevelRoot" type="Node2D" parent="GameRoot" unique_id=486929365]
+y_sort_enabled = true
+
+[node name="Level1" parent="GameRoot/LevelRoot" unique_id=726256167 instance=ExtResource("2_4wnd8")]
+
+[node name="Player" parent="GameRoot" unique_id=2024871973 groups=["player"] instance=ExtResource("3_4wnd8")]
+position = Vector2(536, 223)
+
+[node name="Camera2D" type="Camera2D" parent="GameRoot/Player" unique_id=1907206521]
+
+[node name="game_screen" parent="." unique_id=1194905363 instance=ExtResource("2_fb1ex")]

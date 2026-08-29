@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://d1p4x34joake2"]
+
+[ext_resource type="Script" uid="uid://cuj3yq6i4eyk5" path="res://scene/UI/game_menu_screen.gd" id="1_8m3qu"]
+[ext_resource type="PackedScene" uid="uid://bg2e5ytrspiy0" path="res://scene/UI/game_menu_background.tscn" id="1_ssobp"]
+[ext_resource type="Theme" uid="uid://blraug8lgrfuu" path="res://scene/UI/game_ui_theme.tres" id="1_y77jc"]
+[ext_resource type="PackedScene" uid="uid://ch7gc1wll4lwl" path="res://scene/Components/mouse_cursor_component.tscn" id="3_87mr7"]
+[ext_resource type="Texture2D" uid="uid://mnjjf65agtxq" path="res://assets/ui/mouse_icon.png" id="4_rbnjw"]
+
+[node name="GameMenuScreen" type="CanvasLayer" unique_id=779763829]
+script = ExtResource("1_8m3qu")
+
+[node name="MouseCursorComponent" parent="." unique_id=1031758010 instance=ExtResource("3_87mr7")]
+cursor_component_texture = ExtResource("4_rbnjw")
+
+[node name="GameMenuScreenBackground" parent="." unique_id=1666754860 instance=ExtResource("1_ssobp")]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=317061360]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_y77jc")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1441033656]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="Label" type="Label" parent="MarginContainer/MarginContainer" unique_id=496475386]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.46785486, 0.3166834, 0.21770579, 1)
+theme_override_colors/font_shadow_color = Color(0.9550229, 0.9491425, 0.911318, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 54
+text = "CROP FIELDS"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=914093983]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="StartGameButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1404854206]
+custom_minimum_size = Vector2(100, 29)
+layout_mode = 2
+theme_type_variation = &"GameMenuButton"
+text = "Start"
+
+[node name="SaveGameButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=452612185]
+custom_minimum_size = Vector2(100, 29)
+layout_mode = 2
+theme_type_variation = &"GameMenuButton"
+text = "Save"
+
+[node name="ExitGameButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=489064011]
+custom_minimum_size = Vector2(100, 29)
+layout_mode = 2
+theme_type_variation = &"GameMenuButton"
+text = "Exit
+"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/StartGameButton" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/SaveGameButton" to="." method="_on_save_game_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ExitGameButton" to="." method="_on_exit_game_button_pressed"]

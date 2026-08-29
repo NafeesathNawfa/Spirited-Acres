@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://finxn4a3qyho"]
+
+[ext_resource type="AudioStream" uid="uid://bfb5v281edcr7" path="res://assets/audio/music/on_the_farm.mp3" id="1_iwkhc"]
+
+[node name="OnTheFarmMusic" type="AudioStreamPlayer2D" unique_id=476637913]
+stream = ExtResource("1_iwkhc")
+autoplay = true
+bus = &"Music"

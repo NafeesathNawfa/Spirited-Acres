@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c5pjgdrjm5aeh"]
+
+[ext_resource type="Script" uid="uid://bvevptw3f12kh" path="res://scene/objects/plants/corn.gd" id="1_3h0dd"]
+[ext_resource type="Texture2D" uid="uid://tr1xn6pxyy58" path="res://assets/game/objects/basic_plants.png" id="1_kttnp"]
+[ext_resource type="PackedScene" uid="uid://85ud0lb75nxl" path="res://scene/objects/plants/watering_particles.tscn" id="2_ne5oe"]
+[ext_resource type="PackedScene" uid="uid://m0ma8ig4tsm5" path="res://scene/Components/hurt_component.tscn" id="2_veco4"]
+[ext_resource type="PackedScene" uid="uid://dcmw4jkv4oip7" path="res://scene/objects/plants/flowering_particles.tscn" id="3_2y6ov"]
+[ext_resource type="PackedScene" uid="uid://d2jupuevbc8a1" path="res://scene/objects/plants/growth_cycle_component.tscn" id="6_4cd6u"]
+[ext_resource type="PackedScene" uid="uid://bbq4jvvxsrpoh" path="res://scene/Components/save_data_component.tscn" id="7_4cd6u"]
+[ext_resource type="Resource" uid="uid://bagdsfvhbpayx" path="res://resources/scene_data_resource.tres" id="8_vr4en"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ne5oe"]
+size = Vector2(13, 8)
+
+[node name="Corn" type="Node2D" unique_id=667929104]
+y_sort_enabled = true
+script = ExtResource("1_3h0dd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=269117385]
+position = Vector2(0, -5)
+texture = ExtResource("1_kttnp")
+hframes = 6
+vframes = 2
+frame = 1
+
+[node name="WateringParticles" parent="." unique_id=1549819750 instance=ExtResource("2_ne5oe")]
+
+[node name="FloweringParticles" parent="." unique_id=749736270 instance=ExtResource("3_2y6ov")]
+
+[node name="HurtComponent" parent="." unique_id=583354538 instance=ExtResource("2_veco4")]
+position = Vector2(0, -5)
+tool = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent" unique_id=1399775508]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_ne5oe")
+
+[node name="GrowthCycleComponent" parent="." unique_id=428812891 instance=ExtResource("6_4cd6u")]
+
+[node name="SaveDataComponent" parent="." unique_id=1578705293 instance=ExtResource("7_4cd6u")]
+save_data_resource = ExtResource("8_vr4en")

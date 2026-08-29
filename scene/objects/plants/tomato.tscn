@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dub516w6tihke"]
+
+[ext_resource type="Script" uid="uid://4vxvkutksvju" path="res://scene/objects/plants/tomato.gd" id="1_naevt"]
+[ext_resource type="Texture2D" uid="uid://tr1xn6pxyy58" path="res://assets/game/objects/basic_plants.png" id="1_pa8fv"]
+[ext_resource type="PackedScene" uid="uid://85ud0lb75nxl" path="res://scene/objects/plants/watering_particles.tscn" id="2_c5p2i"]
+[ext_resource type="PackedScene" uid="uid://dcmw4jkv4oip7" path="res://scene/objects/plants/flowering_particles.tscn" id="3_naevt"]
+[ext_resource type="PackedScene" uid="uid://m0ma8ig4tsm5" path="res://scene/Components/hurt_component.tscn" id="4_bp8oh"]
+[ext_resource type="PackedScene" uid="uid://d2jupuevbc8a1" path="res://scene/objects/plants/growth_cycle_component.tscn" id="6_bp8oh"]
+[ext_resource type="PackedScene" uid="uid://bbq4jvvxsrpoh" path="res://scene/Components/save_data_component.tscn" id="7_fmd12"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n86x2"]
+size = Vector2(5, 8)
+
+[node name="Tomato" type="Node2D" unique_id=1663637105]
+y_sort_enabled = true
+script = ExtResource("1_naevt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1512274329]
+position = Vector2(0, -8)
+texture = ExtResource("1_pa8fv")
+hframes = 6
+vframes = 2
+frame = 7
+
+[node name="WateringParticles" parent="." unique_id=1549819750 instance=ExtResource("2_c5p2i")]
+
+[node name="FloweringParticles" parent="." unique_id=749736270 instance=ExtResource("3_naevt")]
+
+[node name="HurtComponent" parent="." unique_id=583354538 instance=ExtResource("4_bp8oh")]
+tool = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent" unique_id=1986156155]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_n86x2")
+
+[node name="GrowthCycleComponent" parent="." unique_id=428812891 instance=ExtResource("6_bp8oh")]
+
+[node name="SaveDataComponent" parent="." unique_id=1578705293 instance=ExtResource("7_fmd12")]

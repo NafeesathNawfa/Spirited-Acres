@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://der1e8ncyu2ei"]
+
+[ext_resource type="Texture2D" uid="uid://c846o4dxg44lr" path="res://assets/game/characters/chicken_sprites.png" id="1_f17cf"]
+[ext_resource type="Script" uid="uid://d3l0ah4m02400" path="res://scene/Character/Chicken/chicken.gd" id="1_xwp18"]
+[ext_resource type="Script" uid="uid://dp5hglsbchl5t" path="res://scripts/state_machine/node_state_machine.gd" id="2_f17cf"]
+[ext_resource type="Script" uid="uid://bjb8xl2psio1i" path="res://scene/Character/npc_states/idle_state.gd" id="3_xwp18"]
+[ext_resource type="Script" uid="uid://c4wuig1c56jd2" path="res://scene/Character/npc_states/walk_state.gd" id="4_5cjpp"]
+[ext_resource type="PackedScene" uid="uid://djhcalo3xfqjt" path="res://scene/Components/audio_play_time_component.tscn" id="6_dqbgv"]
+[ext_resource type="PackedScene" uid="uid://lfrs0as8ur67" path="res://audio/sfx/chicken_cluck_multiplesfx.tscn" id="7_dqbgv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tfji"]
+atlas = ExtResource("1_f17cf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqbgv"]
+atlas = ExtResource("1_f17cf")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f17cf"]
+atlas = ExtResource("1_f17cf")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cjpp"]
+atlas = ExtResource("1_f17cf")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwp18"]
+atlas = ExtResource("1_f17cf")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndjh1"]
+atlas = ExtResource("1_f17cf")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ndjh1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8tfji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqbgv")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f17cf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cjpp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwp18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndjh1")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_237v0"]
+radius = 4.0
+
+[node name="Chicken" type="CharacterBody2D" unique_id=2028630030]
+y_sort_enabled = true
+collision_layer = 64
+script = ExtResource("1_xwp18")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=978316005]
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_ndjh1")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1200656465]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_237v0")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1891325915]
+path_desired_distance = 10.0
+path_postprocessing = 1
+avoidance_enabled = true
+
+[node name="StateMachine" type="Node" parent="." unique_id=799459650 node_paths=PackedStringArray("initial_node_state")]
+script = ExtResource("2_f17cf")
+initial_node_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1782282129 node_paths=PackedStringArray("character", "animated_sprite")]
+script = ExtResource("3_xwp18")
+character = NodePath("../..")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1421547264 node_paths=PackedStringArray("character", "animated_sprite", "navigation_agent")]
+script = ExtResource("4_5cjpp")
+character = NodePath("../..")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+navigation_agent = NodePath("../../NavigationAgent2D")
+
+[node name="AudioPlayTimeComponent" parent="." unique_id=277876100 node_paths=PackedStringArray("audio_stram_player_2D") instance=ExtResource("6_dqbgv")]
+wait_time = 5.0
+autostart = true
+audio_stram_player_2D = NodePath("../ChickenCluckMultiplesfx")
+
+[node name="ChickenCluckMultiplesfx" parent="." unique_id=1307762399 instance=ExtResource("7_dqbgv")]

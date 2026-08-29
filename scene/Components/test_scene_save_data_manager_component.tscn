@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://fq54q18xgqkj"]
+
+[ext_resource type="Script" uid="uid://cqnnw1sxqhf2a" path="res://scene/Components/test_scene_save_data_manager_component.gd" id="1_iotp5"]
+
+[node name="TestSceneSaveDataManagerComponent" type="Node" unique_id=1004871159]
+script = ExtResource("1_iotp5")

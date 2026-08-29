@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://154hedl71hl7"]
+
+[ext_resource type="Script" uid="uid://cocii7ob05tb2" path="res://scene/Components/feed_component.gd" id="1_tdgrd"]
+
+[node name="FeedComponent" type="Area2D" unique_id=337953444]
+collision_layer = 16
+collision_mask = 128
+script = ExtResource("1_tdgrd")

@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://b5rs4se81k0gu"]
+
+[ext_resource type="Texture2D" uid="uid://ck12fuy17bgk5" path="res://assets/game/objects/chest.png" id="1_k311g"]
+[ext_resource type="Script" uid="uid://bd2irjmkkfk2l" path="res://scene/objects/chest/chest.gd" id="1_y0rvt"]
+[ext_resource type="PackedScene" uid="uid://cxgf1gpcteppr" path="res://scene/Components/interactive_componenets.tscn" id="2_n47v3"]
+[ext_resource type="PackedScene" uid="uid://ddm0nl0wueryd" path="res://scene/Components/interactable_label_component.tscn" id="3_y0rvt"]
+[ext_resource type="PackedScene" uid="uid://154hedl71hl7" path="res://scene/Components/feed_component.tscn" id="5_y0rvt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0rvt"]
+size = Vector2(14, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51syw"]
+atlas = ExtResource("1_k311g")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0f8e"]
+atlas = ExtResource("1_k311g")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khgic"]
+atlas = ExtResource("1_k311g")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fb1rq"]
+atlas = ExtResource("1_k311g")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nx7wd"]
+atlas = ExtResource("1_k311g")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sel7q"]
+atlas = ExtResource("1_k311g")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7cge"]
+atlas = ExtResource("1_k311g")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tb21g"]
+atlas = ExtResource("1_k311g")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_na5q3"]
+atlas = ExtResource("1_k311g")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4weh"]
+atlas = ExtResource("1_k311g")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7mur"]
+atlas = ExtResource("1_k311g")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_20nhe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51syw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0f8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khgic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fb1rq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nx7wd")
+}],
+"loop": false,
+"name": &"chest_close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sel7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7cge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tb21g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_na5q3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4weh")
+}],
+"loop": false,
+"name": &"chest_open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7mur")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7k4sv"]
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y0rvt"]
+radius = 16.03122
+
+[node name="Chest" type="StaticBody2D" unique_id=1471020890]
+script = ExtResource("1_y0rvt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1113468607]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_y0rvt")
+debug_color = Color(0.25129902, 0.6099472, 0.50999224, 0.41960785)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1775657352]
+sprite_frames = SubResource("SpriteFrames_20nhe")
+animation = &"chest_close"
+autoplay = "default"
+
+[node name="InteractiveComponents" parent="." unique_id=69917947 instance=ExtResource("2_n47v3")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractiveComponents" unique_id=1012294144]
+shape = SubResource("CircleShape2D_7k4sv")
+debug_color = Color(0.09397932, 0.60331213, 0.66127735, 0.41960785)
+
+[node name="InteractableLabelComponent" parent="." unique_id=1104525764 instance=ExtResource("3_y0rvt")]
+offset_left = -33.0
+offset_top = -28.0
+offset_right = -15.0
+offset_bottom = -10.0
+
+[node name="RewardMarker" type="Marker2D" parent="." unique_id=1866270008]
+position = Vector2(18, 14)
+
+[node name="FeedComponent" parent="." unique_id=337953444 instance=ExtResource("5_y0rvt")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FeedComponent" unique_id=376342892]
+shape = SubResource("CircleShape2D_y0rvt")
+debug_color = Color(0.8007003, 0.5941677, 0.21702906, 0.41960785)
