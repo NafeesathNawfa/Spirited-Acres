@@ -30,7 +30,3 @@ The sound effects and background music have been customized from the original tu
 ## Credits
 
 Based on the tutorial by RapidVectors. Changes to the audio and additional features are my own.
-
-## License
-
-[Add your license here, or remove this section.]
